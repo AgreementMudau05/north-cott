@@ -8,7 +8,7 @@
 <meta property="og:title" content="North Cott — 51VOID">
 <meta property="og:description" content="Official links and latest uploads.">
 <meta property="og:image" content="https://i.ytimg.com/vi/c8TkqTjhDXM/hqdefault.jpg">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo-white.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -43,9 +43,12 @@
   .brand-font { font-family: Oswald, Impact, sans-serif; }
 
   /* top bar */
-  header { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-  .logo { font: 700 24px Oswald, sans-serif; letter-spacing: .04em; }
-  .logo { display: flex; align-items: center; gap: 8px; }\n  .logo img { height: 34px; width: auto; filter: drop-shadow(0 0 1px #ffffffaa) drop-shadow(0 0 10px #e5161c66); }\n  .logo b { color: var(--red); font-weight: 700; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 0; }
+  .logo { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .logo img { height: 46px; width: auto; display: block; filter: drop-shadow(0 0 14px #e5161c66); transition: transform .4s cubic-bezier(.2,.7,.2,1), filter .4s; }
+  html.light .logo img { filter: invert(1); }
+  .logo span { font: 600 13px Oswald, sans-serif; letter-spacing: .42em; text-transform: uppercase; padding-left: 3px; }
+  .logo b { color: var(--red); font-weight: 600; }
   .toggle { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); cursor: pointer; display: grid; place-items: center; }
   .toggle .moon, html.light .toggle .sun { display: none; }
   html.light .toggle .moon { display: block; }
@@ -61,12 +64,34 @@
   h1 .hot { background: linear-gradient(95deg, #ff3b41, #ffb11a); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lead { max-width: 480px; margin-top: 24px; color: var(--muted); font-size: 17px; }
 
-  /* ticker */
-  .ticker { margin-top: 44px; border-block: 1px solid var(--line); overflow: hidden; white-space: nowrap; }
-  .ticker div { display: inline-flex; animation: run 32s linear infinite; }
-  .ticker span { padding: 14px 26px; font: 500 15px Oswald, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-  .ticker span::after { content: "✦"; margin-left: 52px; color: var(--red); }
-  @keyframes run { to { transform: translateX(-50%); } }
+  /* 3D task-card deck */
+  .deck { margin-top: 48px; }
+  .stage { position: relative; height: 250px; perspective: 1100px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .tcard { position: absolute; top: 0; left: 50%; width: min(330px, 74vw); height: 230px; margin-left: calc(min(330px, 74vw) / -2); padding: 20px; border-radius: 24px; display: flex; flex-direction: column; background: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--card) 85%, #e5161c)); border: 1px solid var(--line); box-shadow: 0 30px 60px -30px #000c; cursor: pointer; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s, filter .8s, box-shadow .4s; will-change: transform; overflow: hidden; }
+  .tcard.on { border-color: #e5161c88; box-shadow: 0 40px 80px -30px #e5161ccc; }
+  .tcard::after { content: ""; position: absolute; inset: 0; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), #ffffff26, transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .tcard .top { display: flex; align-items: center; justify-content: space-between; }
+  .tcard .chip { font: 600 12px Oswald, sans-serif; letter-spacing: .22em; color: var(--gold); text-transform: uppercase; }
+  .tick { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; transition: background .4s, border-color .4s; }
+  .tick svg { width: 16px; height: 16px; stroke: #fff; stroke-width: 3; fill: none; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .5s .15s; }
+  .tcard.on .tick, .tcard.done .tick { background: var(--red); border-color: var(--red); }
+  .tcard.done .tick svg { stroke-dashoffset: 0; }
+  .tcard h3 { margin-top: auto; font: 700 28px/1.05 Oswald, sans-serif; text-transform: uppercase; transform: translateZ(40px); }
+  .tcard p { margin-top: 8px; color: var(--muted); font-size: 14px; transform: translateZ(24px); }
+  .bar { margin-top: 16px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--red), var(--gold)); }
+  .tcard.on .bar i { animation: fill var(--dwell, 3500ms) linear forwards; }
+  .stage.hold .tcard.on .bar i { animation-play-state: paused; }
+  @keyframes fill { to { width: 100%; } }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+  .dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 9px; background: var(--line); cursor: pointer; transition: width .4s, background .4s; }
+  .dots button.on { width: 28px; background: var(--red); }
+  .dots button { position: relative; } .dots button::before { content: ""; position: absolute; inset: -14px -4px; }
+
+  /* fade-up on scroll */
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  .no-js .rv { opacity: 1; transform: none; }
 
   section { padding-top: 72px; }
   .head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
@@ -131,11 +156,14 @@
   }
   /* hover effects only on devices with a real mouse, so nothing jumps when tapped on a phone */
   @media (hover: hover) {
-    .tile:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -28px var(--glow, #000); }
+    .tile:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px); box-shadow: 0 30px 60px -28px var(--glow, #000); }
     .tile:hover .big { transform: rotate(0) scale(1.15); opacity: .32; }
     .tile:hover .arrow { transform: rotate(45deg); background: #fff; color: #000; }
     .t-yt { --glow: #ff0033; } .t-kick { --glow: #53fc18; } .t-tt { --glow: #25f4ee; } .t-ig { --glow: #e1306c; } .t-fb { --glow: #1877f2; }
     .film:hover > img { transform: scale(1.04); }
+    .logo:hover img { transform: rotate(-8deg) scale(1.1); filter: drop-shadow(0 0 22px #e5161c); }
+    .tcard:hover::after { opacity: 1; }
+    .tcard.on:hover { box-shadow: 0 50px 90px -30px #e5161c; }
     .film:hover .btn-circle { transform: scale(1.1); }
     .cap a:hover { transform: scale(1.05); }
   }
@@ -149,7 +177,7 @@
 <body>
 <div class="wrap">
   <header>
-    <a class="logo" href="#" aria-label="51VOID"><img src="logo.png" alt="51" width="92" height="32"><b>VOID</b></a>
+    <a class="logo" href="#" aria-label="Fifty 1 Void"><img id="logo" src="logo-white.png" alt="" width="48" height="46"><span>Fifty 1 <b>Void</b></span></a>
     <button class="toggle" id="toggle" type="button" aria-label="Switch between day and night mode">
       <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -157,7 +185,7 @@
   </header>
 
   <main>
-    <div class="hero">
+    <div class="hero rv in">
       <div class="kicker"><i></i>Official links</div>
       <h1><span>North</span><span class="out">Cott<em class="hot" style="font-style:normal">.</em></span></h1>
       <p class="lead">The space between who you are and who you’re becoming.</p>
@@ -165,42 +193,47 @@
   </main>
 </div>
 
-<div class="ticker" aria-hidden="true"><div>
-  <span>Disappear to develop</span><span>Build before broadcast</span><span>Respect the process</span><span>Return with substance</span><span>Let your presence speak</span>
-  <span>Disappear to develop</span><span>Build before broadcast</span><span>Respect the process</span><span>Return with substance</span><span>Let your presence speak</span>
-</div></div>
-
+<div class="wrap deck rv">
+  <div class="stage" id="stage" aria-label="51VOID principles">
+    <article class="tcard"><div class="top"><span class="chip">Task 01</span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></div><h3>Disappear to develop</h3><p>Step away. The work happens in silence.</p><div class="bar"><i></i></div></article>
+    <article class="tcard"><div class="top"><span class="chip">Task 02</span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></div><h3>Build before broadcast</h3><p>Make it real first. Then show it.</p><div class="bar"><i></i></div></article>
+    <article class="tcard"><div class="top"><span class="chip">Task 03</span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></div><h3>Respect the process</h3><p>No shortcuts. Every stage counts.</p><div class="bar"><i></i></div></article>
+    <article class="tcard"><div class="top"><span class="chip">Task 04</span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></div><h3>Return with substance</h3><p>Come back with something worth the wait.</p><div class="bar"><i></i></div></article>
+    <article class="tcard"><div class="top"><span class="chip">Task 05</span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></div><h3>Let your presence speak</h3><p>No noise. Just impact.</p><div class="bar"><i></i></div></article>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
 <div class="wrap">
   <section aria-labelledby="latest">
-    <div class="head"><small>01</small><h2 id="latest">Latest upload</h2></div>
-    <div class="film" id="film"></div>
+    <div class="head rv"><small>01</small><h2 id="latest">Latest upload</h2></div>
+    <div class="film rv" id="film"></div>
     <div class="more" id="more"></div>
   </section>
 
   <section aria-labelledby="follow">
-    <div class="head"><small>02</small><h2 id="follow">Find me everywhere</h2></div>
+    <div class="head rv"><small>02</small><h2 id="follow">Find me everywhere</h2></div>
     <ul class="bento">
-      <li class="wide"><a class="tile t-yt" href="https://www.youtube.com/@north_cott" target="_blank" rel="noopener noreferrer">
+      <li class="wide rv"><a class="tile t-yt" href="https://www.youtube.com/@north_cott" target="_blank" rel="noopener noreferrer">
         <svg class="big" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.600 12 3.600 12 3.600s-7.500 0-9.400.5A3 3 0 0 0 .5 6.200C0 8.100 0 12 0 12s0 3.900.5 5.800a3 3 0 0 0 2.100 2.100c1.900.5 9.400.5 9.400.5s7.500 0 9.400-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-5.800.5-5.800s0-3.900-.5-5.800zM9.600 15.600V8.400l6.200 3.600z"/></svg>
         <span class="num">01</span>
         <svg class="mark" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.600 12 3.600 12 3.600s-7.500 0-9.400.5A3 3 0 0 0 .5 6.200C0 8.100 0 12 0 12s0 3.900.5 5.800a3 3 0 0 0 2.100 2.100c1.900.5 9.400.5 9.400.5s7.500 0 9.400-.5a3 3 0 0 0 2.100-2.100c.5-1.900.5-5.800.5-5.800s0-3.900-.5-5.800zM9.600 15.600V8.400l6.200 3.600z"/></svg>
         <h3>YouTube</h3><p>@north_cott</p><span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li class="s2"><a class="tile t-kick" href="https://kick.com/north-cott" target="_blank" rel="noopener noreferrer">
+      <li class="s2 rv"><a class="tile t-kick" href="https://kick.com/north-cott" target="_blank" rel="noopener noreferrer">
         <svg class="big" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h6.500v5h2.500V4.500h2.500V2H20v7h-2.500v2.500H15V13h2.500v2.500H20V22h-6.500v-3H11v-2.500H8.500V22H2z"/></svg>
         <span class="num">02</span>
         <svg class="mark" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h6.500v5h2.500V4.500h2.500V2H20v7h-2.500v2.500H15V13h2.500v2.500H20V22h-6.500v-3H11v-2.500H8.500V22H2z"/></svg>
         <h3>Kick</h3><p>north-cott · live streams</p><span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li class="s2"><a class="tile t-tt" href="https://www.tiktok.com/@north_cott" target="_blank" rel="noopener noreferrer">
+      <li class="s2 rv"><a class="tile t-tt" href="https://www.tiktok.com/@north_cott" target="_blank" rel="noopener noreferrer">
         <svg class="big" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.310-.02 2.610-.01 3.910-.02.080 1.530.630 3.090 1.750 4.170 1.120 1.110 2.700 1.620 4.240 1.790v4.030c-1.440-.05-2.890-.35-4.200-.97-.570-.26-1.100-.59-1.620-.93-.010 2.920.010 5.840-.020 8.750-.080 1.400-.540 2.790-1.350 3.940-1.310 1.920-3.580 3.170-5.910 3.210-1.430.08-2.860-.31-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.020-.50-.030-1-.010-1.490.18-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.020 1.480-.040 2.960-.040 4.440-.990-.32-2.150-.23-3.020.37-.630.410-1.110 1.040-1.360 1.750-.210.510-.150 1.070-.140 1.610.240 1.640 1.820 3.020 3.500 2.870 1.120-.010 2.190-.660 2.770-1.610.190-.330.400-.670.410-1.060.100-1.790.060-3.570.070-5.360.010-4.030-.010-8.050.020-12.070z"/></svg>
         <span class="num">03</span>
         <svg class="mark" viewBox="0 0 24 24"><g transform="translate(-.9 -.7)" fill="#25f4ee"><path id="tt" d="M12.525.02c1.310-.02 2.610-.01 3.910-.02.080 1.530.630 3.090 1.750 4.170 1.120 1.110 2.700 1.620 4.240 1.790v4.030c-1.440-.05-2.890-.35-4.200-.97-.570-.26-1.100-.59-1.620-.93-.010 2.920.010 5.840-.020 8.750-.080 1.400-.540 2.790-1.350 3.940-1.310 1.920-3.580 3.170-5.910 3.210-1.430.08-2.860-.31-4.080-1.030-2.020-1.190-3.440-3.370-3.650-5.710-.020-.50-.030-1-.010-1.490.18-1.900 1.120-3.720 2.580-4.960 1.660-1.440 3.980-2.130 6.150-1.720.020 1.480-.040 2.960-.040 4.440-.990-.32-2.150-.23-3.020.37-.630.410-1.110 1.040-1.360 1.750-.210.510-.150 1.070-.140 1.610.240 1.640 1.820 3.020 3.500 2.870 1.120-.010 2.190-.660 2.770-1.610.190-.330.400-.670.410-1.060.100-1.790.060-3.570.070-5.360.010-4.030-.010-8.050.020-12.070z"/></g><g transform="translate(.9 .7)" fill="#fe2c55"><use href="#tt"/></g><use href="#tt" fill="#fff"/></svg>
         <h3>TikTok</h3><p>@north_cott · short videos</p><span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li class="s2"><a class="tile t-ig" href="https://www.instagram.com/north__cott" target="_blank" rel="noopener noreferrer">
+      <li class="s2 rv"><a class="tile t-ig" href="https://www.instagram.com/north__cott" target="_blank" rel="noopener noreferrer">
         <svg class="big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.400" cy="6.600" r="1.100" fill="currentColor" stroke="none"/></svg>
         <span class="num">04</span>
         <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.400" cy="6.600" r="1.200" fill="currentColor" stroke="none"/></svg>
         <h3>Instagram</h3><p>@north__cott</p><span class="arrow" aria-hidden="true">↗</span></a></li>
-      <li class="s3"><a class="tile t-fb" href="https://www.facebook.com/share/1D5wqpvKAJ/" target="_blank" rel="noopener noreferrer">
+      <li class="s3 rv"><a class="tile t-fb" href="https://www.facebook.com/share/1D5wqpvKAJ/" target="_blank" rel="noopener noreferrer">
         <svg class="big" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.500V6.800c0-.8.5-1 1-1h2.500V2h-3.400C10.800 2 9.800 4.300 9.800 6.400v2.100H7v4h2.800V22H14v-9.500h3.100l.5-4z"/></svg>
         <span class="num">05</span>
         <svg class="mark" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.500V6.800c0-.8.5-1 1-1h2.500V2h-3.400C10.800 2 9.800 4.300 9.800 6.400v2.100H7v4h2.800V22H14v-9.500h3.100l.5-4z"/></svg>
@@ -255,6 +288,69 @@
     document.getElementById('more').append(card)
   }
 
+  // ── 3D task cards: rotate through the principles, pause on hover/touch, click or swipe to jump ──
+  const stage = document.getElementById('stage')
+  const cards = [...stage.children]
+  const dots = document.getElementById('dots')
+  const DWELL = 3500
+  let cur = 0, timer
+  stage.style.setProperty('--dwell', DWELL + 'ms')
+  cards.forEach((_, i) => dots.append(el('button', { type: 'button', ariaLabel: 'Show task ' + (i + 1), onclick: () => go(i) })))
+
+  function layout() {
+    const n = cards.length, gap = Math.min(250, stage.clientWidth * 0.3)
+    cards.forEach((c, i) => {
+      let d = ((i - cur + n + Math.floor(n / 2)) % n) - Math.floor(n / 2) // -2..2, shortest way round
+      const a = Math.abs(d)
+      c.style.transform = `translateX(${d * gap}px) translateZ(${-a * 140}px) rotateY(${-d * 32}deg) scale(${1 - a * 0.04})`
+      c.style.opacity = a > 2 ? 0 : 1 - a * 0.3
+      c.style.filter = a ? `brightness(${1 - a * 0.22})` : 'none'
+      c.style.zIndex = 10 - a
+      c.style.pointerEvents = a > 2 ? 'none' : 'auto'
+      c.classList.toggle('on', d === 0)
+      c.classList.toggle('done', d < 0 || (d > 0 && i < cur))
+    })
+    ;[...dots.children].forEach((b, i) => b.classList.toggle('on', i === cur))
+  }
+  function go(i) { cur = (i + cards.length) % cards.length; layout(); restart() }
+  function restart() { clearTimeout(timer); timer = setTimeout(() => !stage.classList.contains('hold') && go(cur + 1), DWELL) }
+
+  // tilt the front card towards the mouse (mouse only, so touch scrolling is untouched)
+  cards.forEach((c, i) => {
+    c.onclick = () => go(i)
+    c.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || !c.classList.contains('on')) return
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+      c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%')
+      c.style.transition = 'transform .1s, opacity .8s, box-shadow .4s'
+      c.style.transform = `rotateX(${(0.5 - y) * 14}deg) rotateY(${(x - 0.5) * 18}deg) translateZ(30px)`
+    })
+    c.addEventListener('pointerleave', () => { c.style.transition = ''; layout() })
+  })
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') stage.classList.add('hold') })
+  stage.addEventListener('pointerleave', () => { stage.classList.remove('hold'); restart() })
+  let sx = null
+  stage.addEventListener('pointerdown', e => { sx = e.clientX })
+  stage.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) go(cur + (e.clientX < sx ? 1 : -1)); sx = null })
+  addEventListener('resize', layout)
+  document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : restart())
+  layout(); restart()
+
+  // tilt the social tiles towards the mouse (hover devices only)
+  if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.tile').forEach(t => {
+    t.addEventListener('pointermove', e => {
+      const r = t.getBoundingClientRect()
+      t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 10 + 'deg')
+      t.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 8 + 'deg')
+    })
+    t.addEventListener('pointerleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg') })
+  })
+
+  // fade things up as they scroll into view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.12 })
+  document.querySelectorAll('.rv').forEach((n, i) => { n.style.transitionDelay = (n.matches('li') ? (i % 3) * 90 : 0) + 'ms'; io.observe(n) })
+
+  // light mode uses a black version of the mark
   document.getElementById('toggle').onclick = () => {
     const light = document.documentElement.classList.toggle('light')
     try { localStorage.setItem('north-theme', light ? 'light' : 'dark') } catch (e) {}
